@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #999;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005ec2;
+        }
+        .weather-box {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Weather App</h2>
+        <input type="text" id="location" placeholder="Enter City Name" />
+        <button onclick="getWeather()">Get Weather</button>
+        <div class="weather-box" id="result"></div>
+    </div>
+
+    <script>
+        function getWeather() {
+            let city = document.getElementById("location").value;
+
+            if(city === "") {
+                document.getElementById("result").innerHTML = "Please enter a location";
+                return;
+            }
+
+            let api = `http://api.weatherapi.com/v1/current.json?key=37e7237fa8d54b19a7c124452252611&q=${city}&aqi=yes`;
+
+            fetch(api)
+            .then(response => response.json())
+            .then(data => {
+                if(data.error) {
+                    document.getElementById("result").innerHTML = "Invalid location";
+                } else {
+                    let temp = data.current.temp_c;
+                    let condition = data.current.condition.text;
+
+                    document.getElementById("result").innerHTML = `
+                        Temperature: <b>${temp}°C</b><br>
+                        Condition: <b>${condition}</b>
+                    `;
+                }
+            })
+            .catch(error => {
+                document.getElementById("result").innerHTML = "Error fetching data";
+            });
+        }
+    </script>
+
+</body>
+</html>
